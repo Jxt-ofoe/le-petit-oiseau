@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Playfair Display", "Times New Roman", Times, serif;
+
+  --color-cream: #FEF7E6;
+  --color-olive: #5A6B4A;
+  --color-terracotta: #C85C3E;
+  --color-gold: #D4AF37;
+  --color-text-dark: #2D2D2D;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-text-dark font-sans antialiased;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-serif);
+}
+
+.tab-item {
+  @apply text-sm font-semibold uppercase tracking-widest text-olive opacity-60 cursor-pointer relative pb-2 transition-all duration-300;
+}
+
+.tab-item.active {
+  @apply opacity-100 text-terracotta;
+}
+
+.tab-item.active::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-[2px] bg-terracotta;
+}
+
+.btn-primary {
+  @apply bg-terracotta text-white px-7 py-3.5 rounded-[4px] font-semibold text-sm uppercase tracking-wider hover:opacity-90 transition-all duration-300 text-center;
+}
+
+.btn-secondary {
+  @apply border border-olive text-olive px-7 py-3.5 rounded-[4px] font-semibold text-sm uppercase tracking-wider hover:bg-olive hover:text-white transition-all duration-300 text-center;
+}
+
+.hero-visual-arch {
+  @apply relative w-full h-[440px] rounded-t-[220px] bg-[#E8E2D3] overflow-hidden flex items-center justify-center border-b-0 shadow-lg;
+}
