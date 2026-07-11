@@ -1,15 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-serif: "Playfair Display", "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-heading: "Outfit", sans-serif;
 
-  --color-cream: #FEF7E6;
-  --color-olive: #5A6B4A;
-  --color-terracotta: #C85C3E;
-  --color-gold: #D4AF37;
-  --color-text-dark: #2D2D2D;
+  --color-cream: #F8FAF8;
+  --color-primary-green: #1B4332;
+  --color-accent-orange: #E85D04;
+  --color-soft-mint: #D8F3DC;
+  --color-gold: #FFB703;
+  --color-text-dark: #0F172A;
 }
 
 @layer base {
@@ -19,30 +20,36 @@
 }
 
 .font-heading {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
 }
 
 .tab-item {
-  @apply text-sm font-semibold uppercase tracking-widest text-olive opacity-60 cursor-pointer relative pb-2 transition-all duration-300;
+  @apply text-sm font-semibold uppercase tracking-widest text-primary-green opacity-60 cursor-pointer relative pb-2 transition-all duration-300;
 }
 
 .tab-item.active {
-  @apply opacity-100 text-terracotta;
+  @apply opacity-100 text-accent-orange;
 }
 
 .tab-item.active::after {
   content: '';
-  @apply absolute bottom-0 left-0 w-full h-[2px] bg-terracotta;
+  @apply absolute bottom-0 left-0 w-full h-[2px] bg-accent-orange;
 }
 
 .btn-primary {
-  @apply bg-terracotta text-white px-7 py-3.5 rounded-[4px] font-semibold text-sm uppercase tracking-wider hover:opacity-90 transition-all duration-300 text-center;
+  @apply bg-accent-orange text-white px-7 py-3.5 rounded-[12px] font-semibold text-sm uppercase tracking-wider hover:opacity-90 transition-all duration-300 text-center cursor-pointer;
 }
 
 .btn-secondary {
-  @apply border border-olive text-olive px-7 py-3.5 rounded-[4px] font-semibold text-sm uppercase tracking-wider hover:bg-olive hover:text-white transition-all duration-300 text-center;
+  @apply border border-primary-green text-primary-green px-7 py-3.5 rounded-[12px] font-semibold text-sm uppercase tracking-wider hover:bg-primary-green hover:text-white transition-all duration-300 text-center cursor-pointer;
 }
 
 .hero-visual-arch {
-  @apply relative w-full h-[440px] rounded-t-[220px] bg-[#E8E2D3] overflow-hidden flex items-center justify-center border-b-0 shadow-lg;
+  @apply relative w-full h-[440px] rounded-[32px] bg-soft-mint/30 overflow-hidden flex items-center justify-center border border-primary-green/10 shadow-lg;
 }
+
+.bg-grid-lines {
+  background-image: linear-gradient(to bottom, transparent 99%, rgba(27, 67, 50, 0.03) 99%, rgba(27, 67, 50, 0.03) 100%);
+  background-size: 100% 80px;
+}
+

@@ -6,291 +6,488 @@ import {
   Phone, 
   Clock, 
   ExternalLink, 
-  ChefHat, 
   Instagram, 
+  Facebook, 
   ArrowUp,
   Menu as MenuIcon,
   ChevronRight,
-  UtensilsCrossed,
+  Sparkles,
   MessageSquare,
   Info,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Utensils,
+  Coffee,
+  ShoppingBag,
+  Users,
+  Compass,
+  CheckCircle,
+  AlertTriangle,
+  Flame,
+  Droplet,
+  PieChart,
+  Tag
 } from 'lucide-react';
 
 // --- Constants ---
 
 const TABS = [
-  { id: 'home', label: 'Home', icon: UtensilsCrossed },
-  { id: 'menu', label: 'Menu', icon: MenuIcon },
+  { id: 'home', label: 'Home', icon: Compass },
+  { id: 'menu', label: 'Menu & Customize', icon: Utensils },
   { id: 'reviews', label: 'Reviews', icon: MessageSquare },
   { id: 'info', label: 'Info & Hours', icon: Info },
   { id: 'gallery', label: 'Gallery', icon: ImageIcon },
 ];
 
 const MENU_ITEMS = [
-  // Appetizers
-  {
-    name: 'Snail Bourguignon',
-    category: 'Les Entrées',
-    description: 'French snails with garlic herb butter on fermented Kenkey blinis',
-    price: 'GH₵140',
-    image: '/Snail Bourguignon.jpg',
-    alt: 'Image: Snail Bourguignon'
-  },
-  {
-    name: 'Foie Gras on Agege Toast',
-    category: 'Les Entrées',
-    description: 'Seared foie gras served on sweet, toasted local Agege bread with hibiscus reduction',
-    price: 'GH₵310',
-    image: '/Foie Gras on Agege Toast.jpg',
-    alt: 'Image: Foie Gras'
-  },
-
-  // Main Courses
-  {
-    name: 'Wagyu Beef Burger',
-    category: 'Les Plats',
-    description: 'Juicy Wagyu burger crafted with Ghanaian flair',
-    price: 'GH₵504',
-    image: '/Wagyu Beef Burger.jpg',
-    alt: 'Image: Wagyu burger'
-  },
-  {
-    name: 'Lamb Chops',
-    category: 'Les Plats',
-    description: 'Exquisite lamb chops, seared to perfection with rosemary jus',
-    price: 'GH₵450',
-    image: '/Lamb Chops.jpg',
-    alt: 'Image: Lamb chops'
-  },
+  // --- DRINKS ---
+  // Shooters
+  { name: 'Tequila', section: 'Shooters', category: 'Drinks', price: 'Ghc30', description: 'Premium shot of white tequila.' },
   
+  // Local Shots
+  { name: 'Alomo', section: 'Local Shots', category: 'Drinks', price: 'Ghc10', description: 'Traditional Ghanaian herbal bitters shot.' },
+  { name: 'Mandingo', section: 'Local Shots', category: 'Drinks', price: 'Ghc10', description: 'Popular local spiced aphrodisiac bitters.' },
+  { name: 'Lime cordial', section: 'Local Shots', category: 'Drinks', price: 'Ghc5', description: 'Sweet, tangy citrus shot.' },
+  
+  // House Special Shot
+  { name: 'Spiked punch', section: 'House Special Shot', category: 'Drinks', price: 'Ghc20', description: 'ChopShop secret recipe fruit punch with a local spirit twist.' },
+  
+  // Shots
+  { name: 'Red label', section: 'Shots', category: 'Drinks', price: 'Ghc35', description: 'Johnnie Walker Red Label scotch whisky.' },
+  { name: 'Black label', section: 'Shots', category: 'Drinks', price: 'Ghc40', description: 'Johnnie Walker Black Label premium 12-year blended scotch.' },
+  { name: 'Remy Martin', section: 'Shots', category: 'Drinks', price: 'Ghc55', description: 'Fine Champagne Cognac shot.' },
+  { name: 'Hennessy', section: 'Shots', category: 'Drinks', price: 'Ghc50', description: 'Classic Hennessy Very Special Cognac.' },
+  { name: 'Campari', section: 'Shots', category: 'Drinks', price: 'Ghc25', description: 'Vibrant red Italian bitter infusion shot.' },
+  { name: 'Gordon gin', section: 'Shots', category: 'Drinks', price: 'Ghc30', description: 'Gordon\'s London Dry Gin shot.' },
+  
+  // Soft Drinks
+  { name: 'Coke', section: 'Soft Drinks', category: 'Drinks', price: 'Ghc20', description: 'Chilled classic Coca-Cola.' },
+  { name: 'Fanta', section: 'Soft Drinks', category: 'Drinks', price: 'Ghc20', description: 'Chilled sparkling Fanta Orange.' },
+  { name: 'Malt', section: 'Soft Drinks', category: 'Drinks', price: 'Ghc25', description: 'Nutritious non-alcoholic brewed malt beverage.' },
+  { name: 'Sprite', section: 'Soft Drinks', category: 'Drinks', price: 'Ghc20', description: 'Crisp lemon-lime carbonated soft drink.' },
+  { name: 'Bissap', section: 'Soft Drinks', category: 'Drinks', price: 'Ghc30', description: 'Traditional house-brewed sweet hibiscus tea with spices.' },
+  { name: 'Pineapple Juice', section: 'Soft Drinks', category: 'Drinks', price: 'Ghc50', description: '100% natural freshly squeezed pineapple juice.' },
+  { name: 'Water', section: 'Soft Drinks', category: 'Drinks', price: 'Ghc10', description: 'Chilled bottled mineral water.' },
+  
+  // Ciders & Beers
+  { name: 'Guinness', section: 'Ciders & Beers', category: 'Drinks', price: 'Ghc25', description: 'Rich, dark Guinness Foreign Extra Stout.' },
+  { name: 'Palm Wine', section: 'Ciders & Beers', category: 'Drinks', price: 'Ghc20', description: 'Freshly tapped sweet local palm wine.' },
+  { name: 'Club', section: 'Ciders & Beers', category: 'Drinks', price: 'Ghc25', description: 'Ghana\'s premium lager beer.' },
+  { name: 'Smirnoff', section: 'Ciders & Beers', category: 'Drinks', price: 'Ghc20', description: 'Refreshing Smirnoff Ice malt beverage.' },
+  
+  // Milkshake
+  { name: 'Vanilla Milkshake', section: 'Milkshakes', category: 'Drinks', price: 'Ghc50', description: 'Thick, creamy milkshake made with real vanilla bean ice cream.' },
+  { name: 'Chocolate milkshake', section: 'Milkshakes', category: 'Drinks', price: 'Ghc50', description: 'Rich Belgian chocolate blended with creamy whole milk.' },
+  { name: 'Strawberry milkshake', section: 'Milkshakes', category: 'Drinks', price: 'Ghc50', description: 'Sweet summer strawberry ice cream shake.' },
+  
+  // Organic Smoothies
+  { name: 'Mango Delight', section: 'Organic Smoothies', category: 'Drinks', price: 'Ghc60', description: 'Fresh tropical mango blended with banana and organic greek yogurt.' },
+  { name: 'Cinna Coco', section: 'Organic Smoothies', category: 'Drinks', price: 'Ghc60', description: 'Natural coconut milk, cinnamon, honey, and oat flakes.' },
+  { name: 'Twinkle Berry', section: 'Organic Smoothies', category: 'Drinks', price: 'Ghc60', description: 'Mixed blueberries, strawberries, and local wild honey.' },
+  
+  // Cocktails
+  { name: 'Bar Addict', section: 'Cocktails', category: 'Drinks', price: 'Ghc80', description: 'A bold mix of pineapple juice, Amaretto, premium whiskey, and Peche liqueur.' },
+  { name: 'Long island', section: 'Cocktails', category: 'Drinks', price: 'Ghc90', description: 'The classic punch: Rum, vodka, triple sec, gin, and tequila with cola.' },
+  { name: 'Sex on the beach', section: 'Cocktails', category: 'Drinks', price: 'Ghc70', description: 'Fruity mix of vodka, orange juice, and sweet cranberry juice.' },
+  { name: 'Old fashion', section: 'Cocktails', category: 'Drinks', price: 'Ghc80', description: 'Timeless recipe with whiskey, sugar, and aromatic Angostura bitters.' },
+  { name: 'Jagerbomb', section: 'Cocktails', category: 'Drinks', price: 'Ghc80', description: 'A shot of Jagermeister dropped into a cold energy drink.' },
+  
+  // Non Alcoholic Cocktails
+  { name: 'Virgin colada', section: 'Non-Alcoholic Cocktails', category: 'Drinks', price: 'Ghc55', description: 'Creamy blend of fresh milk, pineapple juice, and coconut syrup.' },
+  { name: 'Virgin mojito', section: 'Non-Alcoholic Cocktails', category: 'Drinks', price: 'Ghc55', description: 'Crushed mint leaves, fresh lime juice, simple syrup, topped with soda.' },
+  { name: 'Mint lemonade', section: 'Non-Alcoholic Cocktails', category: 'Drinks', price: 'Ghc55', description: 'Refreshing home-style lemonade infused with garden mint.' },
+  { name: 'Mint and lime', section: 'Non-Alcoholic Cocktails', category: 'Drinks', price: 'Ghc55', description: 'A light, sparkling zesty citrus tonic.' },
+  { name: 'Organic tigernut', section: 'Non-Alcoholic Cocktails', category: 'Drinks', price: 'Ghc60', description: 'Traditional healthy beverage of blended tigernuts, fresh milk, and spicy ginger.' },
 
+  // --- FOOD ---
+  // Starters
+  { name: 'Spring Rolls', section: 'Starters', category: 'Food', price: 'Ghc40', description: 'Golden crispy rolls packed with spiced garden vegetables.' },
+  { name: 'Chicken Wings', section: 'Starters', category: 'Food', price: 'Ghc75', description: 'Crispy fried wings tossed in your choice of sweet glaze or hot chili.' },
+  { name: 'Spicy Beef Suya', section: 'Starters', category: 'Food', price: 'Ghc90', description: 'Tender beef strips seasoned with spicy peanut kuli-kuli spices and grilled.' },
+  
+  // Afro Pies
+  { name: 'Fish Pie', section: 'Afro Pies', category: 'Food', price: 'Ghc25', description: 'Flaky baked pastry filled with rich, seasoned minced fish.' },
+  { name: 'Beef Pie', section: 'Afro Pies', category: 'Food', price: 'Ghc25', description: 'Savory pastry stuffed with herb-spiced lean ground beef.' },
+  { name: 'Chicken and Mushroom Pie', section: 'Afro Pies', category: 'Food', price: 'Ghc30', description: 'Tender chicken cubes and wild mushrooms in creamy gravy inside flaky pastry.' },
+  { name: 'Beef Pie & Pineapple Juice Combo', section: 'Afro Pies', category: 'Food', price: 'Ghc70', description: 'Savory beef pie paired with a chilled glass of fresh pineapple juice.' },
+  { name: 'Chicken Pie & Pineapple Juice Combo', section: 'Afro Pies', category: 'Food', price: 'Ghc70', description: 'Flaky chicken pie served with a chilled glass of fresh pineapple juice.' },
+  { name: 'Fish Pie & Pineapple Juice Combo', section: 'Afro Pies', category: 'Food', price: 'Ghc70', description: 'Traditional fish pie paired with a chilled glass of fresh pineapple juice.' },
+  { name: 'Chicken/Mushroom Pie & Juice Combo', section: 'Afro Pies', category: 'Food', price: 'Ghc75', description: 'Rich chicken-mushroom pie served with your choice of fresh juice.' },
+  
+  // Salad
+  { name: 'Chicken Salad', section: 'Salads', category: 'Food', price: 'Ghc95', description: 'Crisp green leaves, sweet peppers, red onions, and tomatoes topped with grilled chicken breast and fresh flatbread.' },
+  { name: 'Tuna & Olives Salad', section: 'Salads', category: 'Food', price: 'Ghc95', description: 'Flaked tuna, fresh salad greens, onions, and sweet peppers topped with chopped black olives.' },
+  
   // Sides
-  {
-    name: 'Truffle Yam Fries',
-    category: 'Accompagnements',
-    description: 'Crispy yam fries tossed in white truffle oil and sea salt',
-    price: 'GH₵65',
-    image: '/Truffle Yam Fries.jpg',
-    alt: 'Image: Truffle Yam Fries'
-  },
-  {
-    name: 'Spiced Plantain Chips',
-    category: 'Accompagnements',
-    description: 'Thinly sliced, house-seasoned plantain chips',
-    price: 'GH₵45',
-    image: '/Spiced Plantain Chips.jpg',
-    alt: 'Image: Plantain Chips'
-  },
-
-  // Desserts
-  {
-    name: 'Artisanal Pastries',
-    category: 'Les Desserts',
-    description: 'Delicate French pastries with local twists',
-    price: 'GH₵65',
-    image: '/Artisanal Pastries.jpg',
-    alt: 'Image: Artisanal pastries'
-  },
- 
+  { name: 'Ghana Jollof', section: 'Sides', category: 'Food', price: 'Ghc35', description: 'Spicy, tomato-stewed rice packed with signature West African flavors.' },
+  { name: 'Vegetable Friedrice', section: 'Sides', category: 'Food', price: 'Ghc30', description: 'Fragrant wok-fried rice tossed with fresh carrots, peas, and green onions.' },
+  { name: 'Garifortor', section: 'Sides', category: 'Food', price: 'Ghc35', description: 'Traditional seasoned damp gari (cassava grits) mixed with onions and egg.' },
+  { name: 'Yam Chips', section: 'Sides', category: 'Food', price: 'Ghc35', description: 'Crispy deep-fried sweet white yam chunks.' },
+  { name: 'Steamed Rice', section: 'Sides', category: 'Food', price: 'Ghc30', description: 'Fluffy, long-grain white jasmine rice.' },
+  { name: 'French Fries', section: 'Sides', category: 'Food', price: 'Ghc0', description: 'Golden, crispy potato fries (Complimentary with selected mains).' },
+  { name: 'Sweet Plantain', section: 'Sides', category: 'Food', price: 'Ghc35', description: 'Sweet, caramelized fried ripe plantain slices.' },
   
+  // Tomato Basil Gravy (TBG) Options
+  { name: 'Steamed Rice / Yam & Chicken in TBG', section: 'Tomato Basil Gravy (TBG) Options', category: 'Food', price: 'Ghc125', description: 'Choice of steamed rice or boiled yam with tender chicken simmered in rich Tomato Basil Gravy.' },
+  { name: 'Steamed Rice / Yam & Pork in TBG', section: 'Tomato Basil Gravy (TBG) Options', category: 'Food', price: 'Ghc140', description: 'Choice of steamed rice or boiled yam with seasoned pork pieces cooked in rich Tomato Basil Gravy.' },
+  { name: 'Steamed Rice / Yam & Goat in TBG', section: 'Tomato Basil Gravy (TBG) Options', category: 'Food', price: 'Ghc140', description: 'Choice of steamed rice or boiled yam with succulent goat meat cooked in rich Tomato Basil Gravy.' },
+  { name: 'Steamed Rice / Yam & Beef in TBG', section: 'Tomato Basil Gravy (TBG) Options', category: 'Food', price: 'Ghc140', description: 'Choice of steamed rice or boiled yam with lean beef cuts simmered in rich Tomato Basil Gravy.' },
+  { name: 'Steamed Rice / Yam & Fish in TBG', section: 'Tomato Basil Gravy (TBG) Options', category: 'Food', price: 'Ghc140', description: 'Choice of steamed rice or boiled yam with tender fish fillet stewed in rich Tomato Basil Gravy.' },
   
+  // Seafood Options
+  { name: 'Octopus & Shrimp Mix Jollof', section: 'Seafood Options', category: 'Food', price: 'Ghc180', description: 'Our premium Ghana Jollof stir-fried with fresh octopus and juicy shrimp.' },
+  { name: 'Octopus & Shrimp Mix Friedrice', section: 'Seafood Options', category: 'Food', price: 'Ghc180', description: 'Wok-tossed green vegetable fried rice loaded with sautéed octopus and shrimp.' },
+  { name: 'Octopus & Shrimp Mix Noodle', section: 'Seafood Options', category: 'Food', price: 'Ghc180', description: 'Sautéed egg noodles tossed with fresh octopus, shrimp, and spring vegetables.' },
+  
+  // Specials
+  { name: 'Banku & Fresh Tilapia / Snail Oiless Okro', section: 'Specials', category: 'Food', price: 'Ghc120', description: 'Fermented corn/cassava dough served with fresh tilapia or snails in oil-free okra soup.' },
+  { name: 'Banku & Grilled Tilapia', section: 'Specials', category: 'Food', price: 'Ghc250', description: 'Soft banku served with a large spiced, grilled tilapia, fresh ground pepper, and onions.' },
+  { name: 'Tolobeef & Angwamo', section: 'Specials', category: 'Food', price: 'Ghc100', description: 'Fragrant local oil rice (Angwamo) served with fried salted dried beef (Tolobeef) and hot pepper.' },
+  { name: 'Tolobeef Jollof / Sweet Plantain & Omelette', section: 'Specials', category: 'Food', price: 'Ghc100', description: 'Savory salted beef Jollof rice served with sweet fried plantain and a fresh omelette.' },
+  { name: 'Yam & Smoked Mackerel in Garden Egg Stew', section: 'Specials', category: 'Food', price: 'Ghc120', description: 'Boiled sweet white yams paired with rich garden egg (eggplant) stew with flaked smoked mackerel.' },
+  { name: 'Garifortor and Tilapia', section: 'Specials', category: 'Food', price: 'Ghc250', description: 'A hearty serving of traditional Garifortor paired with seasoned, crispy tilapia.' },
+  { name: 'Sea Food, Okro and Banku', section: 'Specials', category: 'Food', price: 'Ghc200', description: 'Assorted shrimp and octopus in traditional rich okra soup, served with soft banku.' },
+  { name: 'Goat Meat, Okro and Banku', section: 'Specials', category: 'Food', price: 'Ghc140', description: 'Tender goat meat cooked in thick savory okra soup, served with soft banku.' },
+  { name: 'Chicken, Okro and Banku', section: 'Specials', category: 'Food', price: 'Ghc120', description: 'Juicy chicken in rich West African okra soup, served with soft banku.' },
+  { name: 'Sea Food, Friedrice and Goat Meat Platter', section: 'Specials', category: 'Food', price: 'Ghc280', description: 'A ultimate sharing feast of mixed seafood fried rice and spicy peppered goat meat.' },
+  { name: 'Goat Assorted Jollof', section: 'Specials', category: 'Food', price: 'Ghc130', description: 'Signature Ghana Jollof cooked and topped with tender assorted cuts of goat meat.' },
+  
+  // Proteins
+  { name: 'Grilled Chicken', section: 'Proteins', category: 'Food', price: 'Ghc75', description: 'Flame-grilled quarter chicken marinated in local herbs.' },
+  { name: 'Spicy/BBQ Pork', section: 'Proteins', category: 'Food', price: 'Ghc85', description: 'Tender local pork ribs tossed in your choice of spicy green pepper or sweet BBQ sauce.' },
+  { name: 'Peppered Goat', section: 'Proteins', category: 'Food', price: 'Ghc90', description: 'Chewy, delicious fried goat meat sautéed with fiery local chili and onions.' },
+  { name: 'Spicy Wings', section: 'Proteins', category: 'Food', price: 'Ghc75', description: 'Crispy fried wings tossed in our signature hot pepper sauce.' },
+  { name: 'Spicy Beef', section: 'Proteins', category: 'Food', price: 'Ghc90', description: 'Lean beef strips seasoned, fried, and tossed in spicy bell pepper sauce.' },
+  { name: 'Grilled Tilapia', section: 'Proteins', category: 'Food', price: 'Ghc230', description: 'Whole river tilapia seasoned, marinated, and charcoal-grilled to order.' },
+  { name: 'Deep Fried Fish', section: 'Proteins', category: 'Food', price: 'Ghc100', description: 'Crispy golden fried fish steak served with fresh pepper sauce.' },
+  { name: 'Spicy Octopus & Shrimp', section: 'Proteins', category: 'Food', price: 'Ghc150', description: 'Fresh local octopus and shrimp sautéed in hot garlic butter sauce.' },
+  
+  // Sauces
+  { name: 'Chicken Sauce & Jollof/FriedRice', section: 'Sauces', category: 'Food', price: 'Ghc125', description: 'Stir-fried vegetable chicken sauce served with your choice of Jollof or Fried Rice.' },
+  { name: 'Beef Sauce & Jollof/FriedRice', section: 'Sauces', category: 'Food', price: 'Ghc135', description: 'Savory stir-fried beef and green pepper sauce served with Jollof or Fried Rice.' },
+  { name: 'Pork Sauce & Jollof/FriedRice', section: 'Sauces', category: 'Food', price: 'Ghc135', description: 'Spiced pork stir-fry in vegetable oyster sauce served with Jollof or Fried Rice.' },
+  { name: 'Goat Sauce & Jollof/FriedRice', section: 'Sauces', category: 'Food', price: 'Ghc130', description: 'Slow-cooked goat meat and bell pepper sauce served with Jollof or Fried Rice.' },
+  { name: 'Vegetable Fish Sauce & Jollof/Friedrice', section: 'Sauces', category: 'Food', price: 'Ghc125', description: 'Rich fish fillet and mixed garden vegetable sauce served with Jollof or Fried Rice.' },
+  { name: 'Chicken Curry Sauce & Coconut Rice', section: 'Sauces', category: 'Food', price: 'Ghc125', description: 'Mild yellow chicken curry with potatoes, served with aromatic coconut-infused jasmine rice.' },
+  { name: 'Goat Curry Sauce & Coconut Rice', section: 'Sauces', category: 'Food', price: 'Ghc125', description: 'Tender goat meat slow-cooked in coconut-curry sauce, served with coconut rice.' },
+  { name: 'Fried Rice and Shrimp Sauce', section: 'Sauces', category: 'Food', price: 'Ghc130', description: 'Fragrant fried rice served alongside a savory Chinese-style shrimp stir-fry sauce.' },
+  
+  // Chicken / Beef Assorted Options
+  { name: 'Chicken / Beef Assorted Friedrice', section: 'Chicken / Beef Assorted Options', category: 'Food', price: 'Ghc140', description: 'Vegetable fried rice stir-fried with diced chicken and beef pieces.' },
+  { name: 'Chicken / Beef Assorted Jollof', section: 'Chicken / Beef Assorted Options', category: 'Food', price: 'Ghc140', description: 'Ghana Jollof rice loaded with a mix of chopped chicken and beef.' },
+  { name: 'Chicken / Beef Assorted Noodles', section: 'Chicken / Beef Assorted Options', category: 'Food', price: 'Ghc140', description: 'Wok-tossed noodles packed with mixed vegetables, chicken, and beef.' },
+  { name: 'Chicken / Beef Assorted Vegetable Rice', section: 'Chicken / Beef Assorted Options', category: 'Food', price: 'Ghc140', description: 'Healthy jasmine rice steamed with assorted garden vegetables, chicken, and beef.' },
+  
+  // Pork Assorted Options
+  { name: 'Assorted Pork Friedrice', section: 'Pork Assorted Options', category: 'Food', price: 'Ghc140', description: 'Green vegetable fried rice cooked with tender cubes of seasoned pork.' },
+  { name: 'Assorted Pork Jollof', section: 'Pork Assorted Options', category: 'Food', price: 'Ghc140', description: 'Flavorful Jollof rice mixed with tender sautéed pork chunks.' },
+  { name: 'Assorted Pork Noodles', section: 'Pork Assorted Options', category: 'Food', price: 'Ghc140', description: 'Chinese-style stir-fried wheat noodles tossed with pork and green cabbage.' },
+  
+  // Extras
+  { name: 'Snail', section: 'Extras', category: 'Food', price: 'Ghc30', description: 'One piece of tender, slow-stewed local snail.' },
+  { name: 'Crab', section: 'Extras', category: 'Food', price: 'Ghc20', description: 'Single piece of fresh local sea crab.' },
+  { name: 'Wele', section: 'Extras', category: 'Food', price: 'Ghc15', description: 'Extra portion of soft, spiced local cow skin.' },
+  { name: 'Oiless Okro Only', section: 'Extras', category: 'Food', price: 'Ghc100', description: 'A large bowl of our popular healthy, oil-free okra soup.' },
+  { name: 'Garden Egg Stew Only', section: 'Extras', category: 'Food', price: 'Ghc100', description: 'A large portion of rich, traditional eggplant/garden egg stew.' },
+  { name: 'Portion of Goat', section: 'Extras', category: 'Food', price: 'Ghc90', description: 'Side plate of our slow-cooked, tender goat meat.' },
+  { name: 'Okro Tilapia', section: 'Extras', category: 'Food', price: 'Ghc70', description: 'A serving of Tilapia pieces simmered in okra sauce.' },
+  { name: 'Tolobeef', section: 'Extras', category: 'Food', price: 'Ghc20', description: 'Side portion of fried local salted cured beef.' }
 ];
 
 const REVIEWS = [
   {
-    author: 'Gina Walker',
+    author: 'Asifa Salam',
     rating: 5,
-    text: 'I came here for a private dinner party and it was peeeeerfect!! Armando gave the best service.',
+    relativeTime: 'a month ago',
+    text: 'The best part about this place is that it\'s open 24/7. Whether it\'s a late-night craving after a night out in Osu or an early breakfast, ChopShop always delivers. The quality remains top-notch regardless...',
   },
   {
-    author: 'claudia donkor',
-    rating: 5,
-    text: 'Wanted a date night somewhere new. Great food, great service.',
+    author: 'Juliet Hatt',
+    rating: 1,
+    relativeTime: '2 months ago',
+    text: 'We went all the way to Chopshop in Osu only to find out that it had permanently closed, even though Google still showed it as open. We ended up wasting time and...',
+    ownerResponse: 'Hi Juliet, we sincerely apologize for the experience! We had a temporary closure for a major kitchen upgrade and renovation. We officially reopened and confirmed our 24/7 operation with Google 4 weeks ago. We hope you will give us another chance!'
   },
   {
-    author: 'The Infatuation',
+    author: 'Kate Yarmy',
     rating: 5,
-    text: 'Accra has no shortage of high‑end restaurants, but Le Petit Oiseau delivers…',
+    relativeTime: '2 months ago',
+    text: 'Customer service is top notch. They handled my order professionally and everything was exactly as requested.',
   }
 ];
 
 const GALLERY_IMAGES = [
-  '/gallery1.jpg',
-  '/gallery2.jpg',
-  '/gallery3.jpg',
-  '/gallery4.jpg',
-  '/gallery5.jpg',
-  '/gallery6.jpg',
+  { src: '/chopshop_hero.png', title: 'Signature Ghana Jollof Combo' },
+  { src: '/chopshop_smoothie.png', title: 'Fresh Tropical Smoothies' },
+  { src: '/chopshop_logo.png', title: 'ChopShop Ghana Brand Mark' },
 ];
 
 // --- Sub-components ---
 
-const HomeTab = () => (
+const HomeTab = ({ scrollToMenu }: { scrollToMenu: () => void }) => (
   <motion.div 
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     className="relative flex flex-col flex-grow"
   >
-    <div className="grid lg:grid-cols-[1fr,1.2fr] gap-8 lg:gap-20 items-center mb-16 md:mb-24">
+    <div className="grid lg:grid-cols-[1fr,1fr] gap-8 lg:gap-16 items-center mb-16 md:mb-24">
       <div className="hero-content space-y-6 md:space-y-8 text-center lg:text-left">
-        <h1 className="text-5xl md:text-7xl font-heading font-bold text-terracotta leading-[1.1]">
-          Afro‑French Fusion.
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-soft-mint text-primary-green text-xs font-bold uppercase tracking-wider">
+          <Sparkles size={14} className="text-accent-orange animate-pulse" />
+          Confirmed 24 Hours Open
+        </div>
+        <h1 className="text-5xl md:text-7xl font-heading font-black text-primary-green leading-[1.1] tracking-tight">
+          Healthy. <span className="text-accent-orange">Affordable.</span> Personalized.
         </h1>
-        <p className="tagline text-xl md:text-3xl font-serif italic text-olive">
-          In the heart of Accra
+        <p className="tagline text-xl md:text-2xl font-sans text-primary-green/80 font-medium">
+          Freshly prepared local dishes, tailormade for you.
         </p>
-        
+
         <div className="flex items-center justify-center lg:justify-start gap-4">
-          <div className="flex text-gold tracking-widest text-lg md:text-xl">
-            ★★★★★
+          <div className="flex text-gold text-lg md:text-xl">
+            <Star fill="#FFB703" className="text-gold" size={18} />
+            <Star fill="#FFB703" className="text-gold" size={18} />
+            <Star fill="#FFB703" className="text-gold" size={18} />
+            <Star fill="#FFB703" className="text-gold" size={18} />
+            <Star className="text-primary-green/20" size={18} />
           </div>
-          <span className="font-bold text-olive">4.8</span>
-          <span className="opacity-50 text-sm">(713 reviews)</span>
+          <span className="font-extrabold text-primary-green">3.9</span>
+          <span className="text-slate-500 text-sm">(7 verified Google reviews)</span>
         </div>
 
-        <p className="text-sm md:text-lg leading-relaxed text-olive max-w-md mx-auto lg:mx-0">
-          A charming French‑inspired café celebrated for delicate pastries, artisanal coffee, and a cozy ambiance that blends Parisian flair with Ghanaian warmth.
+        <p className="text-sm md:text-base leading-relaxed text-slate-600 max-w-lg mx-auto lg:mx-0">
+          ChopShop Osu aims to provide healthy, affordable, and personalized meals just for you. Whether you want to eat in, take out, or hang out with friends, we are open 24 hours a day to satisfy your cravings.
         </p>
 
         <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-4 pt-2">
-          <a href="https://bolt.eu/en-gh/food/" target="_blank" rel="noreferrer" className="btn-primary w-full sm:w-auto">
-            Order Pickup / Delivery
-          </a>
-          <a href="tel:+233599420024" className="btn-secondary w-full sm:w-auto">
-            Reserve a Table
+          <button 
+            onClick={scrollToMenu} 
+            className="btn-primary w-full sm:w-auto flex items-center justify-center gap-2 group"
+          >
+            Explore Customize Menu 
+            <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+          <a href="tel:+233560802184" className="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2">
+            <Phone size={16} />
+            Call to Order
           </a>
         </div>
       </div>
 
-      <div className="hero-visual-arch h-[320px] md:h-[440px]">
-        <div className="text-center p-8">
-          <div className="text-6xl md:text-8xl mb-4">🍔</div>
-          <p className="font-serif italic text-olive opacity-50 text-sm md:text-base">Image: Signature Wagyu Burger</p>
-          <img 
-            src="/Wagyu Beef Burger.jpg" 
-            alt="Signature Wagyu Burger"
-            className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
-          />
+      <div className="hero-visual-arch relative h-[380px] md:h-[460px] group border-4 border-white shadow-xl">
+        <img 
+          src="/chopshop_hero.png" 
+          alt="Premium Ghana Jollof Combo"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-green/90 via-primary-green/40 to-transparent p-8 text-white">
+          <p className="text-xs font-bold text-accent-orange uppercase tracking-widest mb-1">Signature Dish</p>
+          <h3 className="font-heading text-2xl font-bold">Ghana Jollof & Grilled Chicken Platter</h3>
+          <p className="text-xs text-white/80 mt-1">Sustainably sourced, fresh local ingredients prepared daily.</p>
         </div>
       </div>
     </div>
 
-    {/* Info Strip - Positioned at bottom of home section */}
-    <div className="bg-white px-6 md:px-12 py-6 md:py-8 rounded-lg shadow-[0_10px_30px_rgba(90,107,74,0.05)] border border-olive/5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+    {/* Info Strip */}
+    <div className="bg-white/70 backdrop-blur-md px-6 md:px-12 py-6 md:py-8 rounded-3xl shadow-[0_15px_40px_rgba(27,67,50,0.05)] border border-primary-green/5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
       <div className="space-y-1">
-        <span className="text-[10px] uppercase font-bold tracking-widest text-olive opacity-60">Address</span>
-        <span className="block text-sm md:text-base font-medium">Ring Rd E, Accra, Ghana</span>
+        <span className="text-[10px] uppercase font-extrabold tracking-widest text-primary-green/50 flex items-center gap-1"><MapPin size={12} /> Address</span>
+        <span className="block text-sm md:text-base font-bold text-primary-green">Oxford St, Accra, Ghana</span>
       </div>
       <div className="space-y-1">
-        <span className="text-[10px] uppercase font-bold tracking-widest text-olive opacity-60">Phone</span>
-        <span className="block text-sm md:text-base font-medium">+233 59 942 0024</span>
+        <span className="text-[10px] uppercase font-extrabold tracking-widest text-primary-green/50 flex items-center gap-1"><Phone size={12} /> Phone</span>
+        <a href="tel:+233560802184" className="block text-sm md:text-base font-bold text-accent-orange hover:underline">+233 56 080 2184</a>
       </div>
       <div className="space-y-1">
-        <span className="text-[10px] uppercase font-bold tracking-widest text-olive opacity-60">Status</span>
-        <div className="flex items-center gap-3">
-          <span className="bg-red-50 text-red-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Closed</span>
-          <span className="text-xs md:text-sm">Opens 12:00 PM</span>
+        <span className="text-[10px] uppercase font-extrabold tracking-widest text-primary-green/50 flex items-center gap-1"><Clock size={12} /> Hours</span>
+        <div className="flex flex-col">
+          <span className="text-sm md:text-base font-bold text-green-700 flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-green-500 animate-ping"></span>
+            Open 24 Hours
+          </span>
+          <span className="text-[10px] text-slate-400">Confirmed 4 weeks ago</span>
         </div>
       </div>
       <div className="space-y-1 lg:text-right">
-        <span className="text-[10px] uppercase font-bold tracking-widest text-olive opacity-60">Popular Times</span>
-        <span className="block text-sm md:text-base font-medium">Busy at 4:00 PM</span>
+        <span className="text-[10px] uppercase font-extrabold tracking-widest text-primary-green/50 flex items-center lg:justify-end gap-1"><Sparkles size={12} /> Dining Style</span>
+        <span className="block text-sm md:text-base font-bold text-primary-green">Eat In • Take Away • delivery</span>
       </div>
     </div>
   </motion.div>
 );
 
-const MenuTab = () => {
-  const CATEGORY_ORDER = ['Les Entrées', 'Les Plats', 'Accompagnements', 'Les Desserts'];
-  const categories = CATEGORY_ORDER.filter(cat => MENU_ITEMS.some(item => item.category === cat));
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
+const MenuSectionBlock: React.FC<{ sectionName: string; items: any[]; bannerImage: string; icon: React.ReactNode }> = ({ sectionName, items, bannerImage, icon }) => {
   return (
-    <motion.div 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="space-y-12 md:space-y-24"
-    >
-      {/* Sticky Category Navigation */}
-      <div className="sticky top-0 z-30 bg-cream/80 backdrop-blur-md py-4 -mx-4 px-4 border-b border-olive/5 overflow-x-auto no-scrollbar">
-        <div className="flex justify-center gap-4 min-w-max">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => scrollToSection(category.toLowerCase().replace(/\s+/g, '-'))}
-              className="px-6 py-2 rounded-full border border-olive/10 text-xs font-bold uppercase tracking-widest text-olive hover:bg-olive hover:text-cream transition-all whitespace-nowrap"
+    <div id={sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="space-y-6 scroll-mt-36">
+      {/* Header */}
+      <div className="flex items-center gap-3 border-b border-primary-green/10 pb-4">
+        {icon}
+        <h3 className="text-2xl font-heading font-black text-primary-green">{sectionName}</h3>
+      </div>
+
+      {/* Split Row Grid with small picture */}
+      <div className="flex flex-col lg:flex-row gap-6 items-start">
+        {/* Left: General Banner Image (Small size) */}
+        <div className="relative w-full lg:w-[200px] h-36 lg:h-[200px] rounded-2xl overflow-hidden border border-primary-green/5 shadow-sm lg:sticky lg:top-48 z-10 bg-soft-mint/15 flex-shrink-0">
+          <img 
+            src={bannerImage} 
+            alt={`${sectionName} banner`} 
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary-green/90 via-transparent to-transparent flex items-end p-4">
+            <span className="font-heading text-xs font-bold text-white uppercase tracking-wider">{sectionName}</span>
+          </div>
+        </div>
+
+        {/* Right: 2-column grid of items */}
+        <div className="grid sm:grid-cols-2 gap-4 flex-grow w-full">
+          {items.map((item) => (
+            <div 
+              key={item.name} 
+              className="bg-white rounded-2xl p-5 border border-primary-green/5 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
             >
-              {category}
-            </button>
+              <div>
+                <div className="flex justify-between items-start gap-4 mb-2">
+                  <h4 className="font-heading font-extrabold text-primary-green text-base leading-tight">
+                    {item.name}
+                  </h4>
+                  <span className="font-extrabold text-red-600 whitespace-nowrap text-base">
+                    {item.price}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-400 font-bold uppercase tracking-wider">
+                <span className="flex items-center gap-1">
+                  <CheckCircle size={10} className="text-green-500" /> Customized
+                </span>
+                <span className="text-accent-orange hover:underline cursor-pointer">Personalize</span>
+              </div>
+            </div>
           ))}
         </div>
       </div>
+    </div>
+  );
+};
 
-      {categories.map((category, catIdx) => (
-        <section 
-          key={category} 
-          id={category.toLowerCase().replace(/\s+/g, '-')}
-          className="scroll-mt-32 space-y-10"
-        >
-          <div className="flex items-center gap-6 border-b border-olive/10 pb-6">
-            <h2 className="text-4xl font-heading font-bold text-olive">{category}</h2>
-            <div className="flex-grow h-[1px] bg-olive/5"></div>
-            <span className="text-gold font-medium italic text-sm tracking-widest uppercase">
-              Section {catIdx + 1}
-            </span>
+const SECTION_CONFIG: { [key: string]: { banner: string; icon: React.ReactNode } } = {
+  'Starters': { banner: '/chopshop_appetizers.png', icon: <Flame className="text-red-500" size={24} /> },
+  'Afro Pies': { banner: '/chopshop_appetizers.png', icon: <PieChart className="text-amber-600" size={24} /> },
+  'Salads': { banner: '/chopshop_appetizers.png', icon: <Sparkles className="text-emerald-500" size={24} /> },
+  'Sides': { banner: '/chopshop_hero.png', icon: <Tag className="text-slate-400" size={24} /> },
+  'Tomato Basil Gravy (TBG) Options': { banner: '/chopshop_hero.png', icon: <Utensils className="text-primary-green" size={24} /> },
+  'Seafood Options': { banner: '/chopshop_hero.png', icon: <Sparkles className="text-cyan-500" size={24} /> },
+  'Specials': { banner: '/chopshop_hero.png', icon: <Sparkles className="text-purple-500" size={24} /> },
+  'Proteins': { banner: '/chopshop_hero.png', icon: <Utensils className="text-primary-green" size={24} /> },
+  'Sauces': { banner: '/chopshop_hero.png', icon: <Utensils className="text-primary-green" size={24} /> },
+  'Chicken / Beef Assorted Options': { banner: '/chopshop_hero.png', icon: <Utensils className="text-primary-green" size={24} /> },
+  'Pork Assorted Options': { banner: '/chopshop_hero.png', icon: <Utensils className="text-primary-green" size={24} /> },
+  'Extras': { banner: '/chopshop_hero.png', icon: <Tag className="text-slate-400" size={24} /> },
+  'Shooters': { banner: '/chopshop_bar.png', icon: <Flame className="text-orange-500" size={24} /> },
+  'Local Shots': { banner: '/chopshop_bar.png', icon: <Droplet className="text-blue-500" size={24} /> },
+  'House Special Shot': { banner: '/chopshop_bar.png', icon: <Flame className="text-orange-500" size={24} /> },
+  'Shots': { banner: '/chopshop_bar.png', icon: <Flame className="text-orange-500" size={24} /> },
+  'Soft Drinks': { banner: '/chopshop_smoothie.png', icon: <Droplet className="text-blue-500" size={24} /> },
+  'Ciders & Beers': { banner: '/chopshop_bar.png', icon: <Droplet className="text-green-600" size={24} /> },
+  'Milkshakes': { banner: '/chopshop_smoothie.png', icon: <Coffee className="text-amber-500" size={24} /> },
+  'Organic Smoothies': { banner: '/chopshop_smoothie.png', icon: <Sparkles className="text-yellow-500" size={24} /> },
+  'Cocktails': { banner: '/chopshop_bar.png', icon: <Flame className="text-orange-500" size={24} /> },
+  'Non-Alcoholic Cocktails': { banner: '/chopshop_bar.png', icon: <Droplet className="text-teal-500" size={24} /> },
+};
+
+const FOOD_SECTIONS = [
+  'Starters',
+  'Afro Pies',
+  'Salads',
+  'Sides',
+  'Tomato Basil Gravy (TBG) Options',
+  'Seafood Options',
+  'Specials',
+  'Proteins',
+  'Sauces',
+  'Chicken / Beef Assorted Options',
+  'Pork Assorted Options',
+  'Extras'
+];
+
+const DRINKS_SECTIONS = [
+  'Shooters',
+  'Local Shots',
+  'House Special Shot',
+  'Shots',
+  'Soft Drinks',
+  'Ciders & Beers',
+  'Milkshakes',
+  'Organic Smoothies',
+  'Cocktails',
+  'Non-Alcoholic Cocktails'
+];
+
+const MenuTab = () => {
+  return (
+    <div className="space-y-24">
+      {/* Food Menu Header */}
+      <div>
+        <div className="bg-primary-green text-white px-8 py-5 rounded-2xl flex items-center gap-3 shadow-md mb-12">
+          <span className="text-3xl">🍳</span>
+          <div>
+            <h2 className="text-2xl font-heading font-black tracking-tight">Food Menu</h2>
+            <p className="text-xs text-white/70 font-medium mt-0.5">Healthy, personalized & cooked fresh daily</p>
           </div>
-          
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {MENU_ITEMS.filter(item => item.category === category).map((item, idx) => (
-              <motion.div 
-                key={item.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                whileHover={{ 
-                  scale: 1.02,
-                  y: -8,
-                  backgroundColor: "#ffffff",
-                  boxShadow: "0 20px 40px -12px rgba(90, 107, 74, 0.15)",
-                }}
-                transition={{ 
-                  delay: idx * 0.05,
-                  type: "spring",
-                  stiffness: 400,
-                  damping: 25
-                }}
-                className="group cursor-pointer bg-white/40 p-4 rounded-[24px] border border-olive/5 transition-colors duration-300"
-              >
-                <div className="relative aspect-square rounded-[16px] overflow-hidden mb-4 shadow-sm">
-                  <img src={item.image} alt={item.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute top-4 right-4 bg-cream/90 px-3 py-1 rounded-full text-[10px] font-bold text-terracotta uppercase tracking-wider">
-                    {item.price}
-                  </div>
-                </div>
-                <h3 className="text-lg font-heading font-bold mb-2 group-hover:text-terracotta transition-colors">{item.name}</h3>
-                <p className="text-xs opacity-70 leading-relaxed line-clamp-2">{item.description}</p>
-              </motion.div>
-            ))}
+        </div>
+        <div className="space-y-16">
+          {FOOD_SECTIONS.map(sectionName => {
+            const items = MENU_ITEMS.filter(item => item.section === sectionName);
+            const config = SECTION_CONFIG[sectionName] || {
+              banner: '/chopshop_hero.png',
+              icon: <Utensils className="text-primary-green" size={24} />
+            };
+
+            return (
+              <MenuSectionBlock
+                key={sectionName}
+                sectionName={sectionName}
+                items={items}
+                bannerImage={config.banner}
+                icon={config.icon}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Drinks Menu Header */}
+      <div className="pt-16 border-t border-primary-green/10">
+        <div className="bg-primary-green text-white px-8 py-5 rounded-2xl flex items-center gap-3 shadow-md mb-12">
+          <span className="text-3xl">🥤</span>
+          <div>
+            <h2 className="text-2xl font-heading font-black tracking-tight">Drinks & Beverages</h2>
+            <p className="text-xs text-white/70 font-medium mt-0.5">Shots, local drinks, fresh juices & signature cocktails</p>
           </div>
-        </section>
-      ))}
-    </motion.div>
+        </div>
+        <div className="space-y-16">
+          {DRINKS_SECTIONS.map(sectionName => {
+            const items = MENU_ITEMS.filter(item => item.section === sectionName);
+            const config = SECTION_CONFIG[sectionName] || {
+              banner: '/chopshop_bar.png',
+              icon: <Utensils className="text-primary-green" size={24} />
+            };
+
+            return (
+              <MenuSectionBlock
+                key={sectionName}
+                sectionName={sectionName}
+                items={items}
+                bannerImage={config.banner}
+                icon={config.icon}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -300,14 +497,24 @@ const ReviewsTab = () => (
     animate={{ opacity: 1 }}
     className="space-y-12"
   >
-    <div className="text-center space-y-4">
-      <div className="text-6xl font-heading font-bold text-terracotta">4.8</div>
+    {/* Aggregate Rating */}
+    <div className="bg-white rounded-3xl p-8 border border-primary-green/5 shadow-sm text-center max-w-lg mx-auto space-y-4">
+      <div className="text-6xl font-heading font-black text-primary-green">3.9</div>
       <div className="flex justify-center text-gold">
-        {[...Array(5)].map((_, i) => <Star key={i} size={32} fill="#D4AF37" className="text-gold" />)}
+        <Star fill="#FFB703" className="text-gold" size={28} />
+        <Star fill="#FFB703" className="text-gold" size={28} />
+        <Star fill="#FFB703" className="text-gold" size={28} />
+        <Star fill="#FFB703" className="text-gold opacity-40" size={28} />
+        <Star className="text-slate-200" size={28} />
       </div>
-      <p className="text-lg opacity-80">Based on 713 Google reviews + 663 Top‑Rated-Online</p>
+      <p className="text-slate-500 text-sm font-semibold">Average rating based on 7 verified customer reviews</p>
+      <div className="pt-2 flex justify-center gap-6 text-xs text-slate-400 font-medium">
+        <span className="flex items-center gap-1"><CheckCircle size={14} className="text-green-500" /> Authenticated</span>
+        <span className="flex items-center gap-1"><Clock size={14} className="text-blue-500" /> Real-time Update</span>
+      </div>
     </div>
 
+    {/* Reviews Grid */}
     <div className="grid md:grid-cols-3 gap-8">
       {REVIEWS.map((review, idx) => (
         <motion.div 
@@ -315,21 +522,57 @@ const ReviewsTab = () => (
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: idx * 0.1 }}
-          className="bg-white p-8 rounded-3xl shadow-sm border border-olive/5 relative"
+          className="bg-white p-6 rounded-3xl shadow-sm border border-primary-green/5 relative flex flex-col justify-between"
         >
-          <MessageSquare className="absolute top-4 right-4 text-cream/80" size={40} />
-          <div className="flex mb-4">
-            {[...Array(review.rating)].map((_, i) => <Star key={i} size={16} fill="#D4AF37" className="text-gold" />)}
+          <div>
+            <div className="flex justify-between items-start mb-4">
+              <div>
+                <h4 className="font-heading font-bold text-primary-green text-lg">{review.author}</h4>
+                <span className="text-[10px] text-slate-400 font-medium">{review.relativeTime}</span>
+              </div>
+              <div className="flex text-gold">
+                {[...Array(5)].map((_, i) => (
+                  <Star 
+                    key={i} 
+                    size={14} 
+                    fill={i < review.rating ? "#FFB703" : "none"} 
+                    className={i < review.rating ? "text-gold" : "text-slate-200"} 
+                  />
+                ))}
+              </div>
+            </div>
+            
+            <p className="text-sm italic leading-relaxed text-slate-600 mb-6">
+              "{review.text}"
+            </p>
           </div>
-          <p className="text-lg italic leading-relaxed mb-6">"{review.text}"</p>
-          <div className="font-bold text-terracotta">— {review.author}</div>
+
+          {/* Special Owner Response for Juliet Hatt's Review */}
+          {review.ownerResponse ? (
+            <div className="mt-4 p-4 rounded-2xl bg-orange-50 border border-orange-100 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-accent-orange text-[10px] font-black uppercase tracking-wider">
+                <AlertTriangle size={12} />
+                Response from ChopShop Ghana:
+              </div>
+              <p className="text-xs text-orange-950 font-medium leading-relaxed">
+                {review.ownerResponse}
+              </p>
+            </div>
+          ) : (
+            <div className="text-xs font-bold text-accent-orange uppercase tracking-widest">— Verified Guest</div>
+          )}
         </motion.div>
       ))}
     </div>
 
     <div className="text-center">
-      <a href="#" className="text-olive hover:text-terracotta font-medium flex items-center justify-center gap-2 underline underline-offset-4">
-        Read all reviews on Google <ExternalLink size={18} />
+      <a 
+        href="https://facebook.com/chopshopgh" 
+        target="_blank" 
+        rel="noreferrer" 
+        className="text-primary-green hover:text-accent-orange font-bold flex items-center justify-center gap-2 underline underline-offset-4"
+      >
+        Check our community page on Facebook <ExternalLink size={16} />
       </a>
     </div>
   </motion.div>
@@ -343,57 +586,95 @@ const InfoTab = () => (
   >
     <div className="space-y-8">
       <div className="space-y-4">
-        <h2 className="text-3xl font-heading">Hours & Visit</h2>
+        <h2 className="text-3xl font-heading font-bold text-primary-green">Hours & Verification</h2>
         <div className="flex items-center gap-4 text-xl">
-          <Clock className="text-terracotta" />
-          <span>Daily: 12 pm – 11 pm</span>
+          <Clock className="text-accent-orange" />
+          <span className="font-bold text-primary-green">Open 24 hours daily</span>
         </div>
-        <p className="bg-gold/10 text-gold-700 px-4 py-3 rounded-xl border border-gold/20 inline-block font-medium">
-          <strong>Popular times:</strong> Usually busy at 4 pm, typical visit 1–2 hours
-        </p>
+        
+        <div className="p-4 rounded-2xl bg-green-50 border border-green-100 flex gap-3">
+          <CheckCircle className="text-green-600 flex-shrink-0 mt-0.5" />
+          <div>
+            <h4 className="text-sm font-bold text-green-950">Hours Confirmed by Business</h4>
+            <p className="text-xs text-green-800 mt-0.5">Operating hours were officially updated and confirmed in Google Business registry 4 weeks ago.</p>
+          </div>
+        </div>
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-2xl font-heading">Location</h3>
-        <p className="flex items-center gap-4">
-          <MapPin className="text-terracotta" />
-          Ring Rd E, Accra, Ghana
+        <h3 className="text-2xl font-heading font-bold text-primary-green">Our Concept</h3>
+        <div className="grid grid-cols-3 gap-4">
+          <div className="bg-white p-4 rounded-2xl border border-primary-green/5 text-center space-y-2">
+            <div className="w-10 h-10 rounded-full bg-soft-mint flex items-center justify-center mx-auto text-primary-green font-bold text-lg">🥗</div>
+            <h4 className="text-xs font-bold text-primary-green">Healthy Meals</h4>
+            <p className="text-[10px] text-slate-400">Nutrient-rich local options</p>
+          </div>
+          <div className="bg-white p-4 rounded-2xl border border-primary-green/5 text-center space-y-2">
+            <div className="w-10 h-10 rounded-full bg-soft-mint flex items-center justify-center mx-auto text-primary-green font-bold text-lg">💳</div>
+            <h4 className="text-xs font-bold text-primary-green">Affordable</h4>
+            <p className="text-[10px] text-slate-400">Value packed portions</p>
+          </div>
+          <div className="bg-white p-4 rounded-2xl border border-primary-green/5 text-center space-y-2">
+            <div className="w-10 h-10 rounded-full bg-soft-mint flex items-center justify-center mx-auto text-primary-green font-bold text-lg">🤝</div>
+            <h4 className="text-xs font-bold text-primary-green">Eat with Friends</h4>
+            <p className="text-[10px] text-slate-400">Perfect hangout setup</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <h3 className="text-2xl font-heading font-bold text-primary-green">Location & Directions</h3>
+        <p className="flex items-center gap-4 text-slate-600">
+          <MapPin className="text-accent-orange flex-shrink-0" />
+          Oxford St, Accra, Ghana
         </p>
         <a 
-          href="https://goo.gl/maps/ax9vD1YwV3u" 
+          href="https://maps.google.com/?q=ChopShop+Oxford+St+Accra" 
           target="_blank" 
           rel="noreferrer"
-          className="btn-secondary inline-block"
+          className="btn-secondary inline-flex items-center justify-center gap-2"
         >
-          Get Directions on Maps
+          Open in Google Maps <ExternalLink size={14} />
         </a>
-      </div>
-
-      <div className="space-y-4">
-        <h3 className="text-2xl font-heading">Private Events</h3>
-        <p className="opacity-80">Host your private dinner party with us – contact us directly for personalized arrangements.</p>
-        <button className="btn-primary">Inquire About Events</button>
       </div>
     </div>
 
     <div className="space-y-6">
-      <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-lg border-2 border-white">
+      <div className="aspect-video w-full rounded-3xl overflow-hidden shadow-lg border-2 border-white relative group">
         <img 
-          src="/Lamb Chops.jpg" 
-          alt="Image: interior Le Petit Oiseau detail" 
-          className="w-full h-full object-cover"
+          src="/chopshop_smoothie.png" 
+          alt="Fresh smoothies at ChopShop" 
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
+        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
       </div>
+      
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-olive p-6 rounded-2xl text-cream text-center">
-            <h4 className="font-heading text-xl mb-2">Delivery</h4>
-            <p className="text-sm opacity-70 mb-4">Enjoy at home</p>
-            <a href="https://bolt.eu/en-gh/food/" target="_blank" rel="noreferrer" className="text-gold font-bold hover:underline">Bolt Food</a>
+        <div className="bg-primary-green p-6 rounded-3xl text-white text-center flex flex-col justify-between">
+          <div>
+            <h4 className="font-heading text-lg font-bold mb-2">Check Facebook</h4>
+            <p className="text-xs text-white/70 mb-4">Join our community of over 4.8K+ followers</p>
+          </div>
+          <a 
+            href="https://facebook.com/chopshopgh" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="text-accent-orange font-bold hover:underline flex items-center justify-center gap-1 text-sm cursor-pointer"
+          >
+            <Facebook size={14} /> Facebook Page
+          </a>
         </div>
-        <div className="bg-terracotta p-6 rounded-2xl text-cream text-center">
-            <h4 className="font-heading text-xl mb-2">Call Us</h4>
-            <p className="text-sm opacity-70 mb-4">+233 59 942 0024</p>
-            <a href="tel:+233599420024" className="text-cream font-bold hover:underline">Phone</a>
+        <div className="bg-white p-6 rounded-3xl border border-primary-green/5 text-center flex flex-col justify-between">
+          <div>
+            <h4 className="font-heading text-lg font-bold text-primary-green mb-2">Quick Contact</h4>
+            <p className="text-xs text-slate-400 mb-4">Phone support & delivery orders</p>
+          </div>
+          <a 
+            href="tel:+233560802184" 
+            className="text-primary-green font-bold hover:underline flex items-center justify-center gap-1 text-sm cursor-pointer"
+          >
+            <Phone size={14} className="text-accent-orange" /> +233 56 080 2184
+          </a>
         </div>
       </div>
     </div>
@@ -403,24 +684,16 @@ const InfoTab = () => (
 const GalleryTab = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const instagramPreviews = [
-    '/Snail Bourguignon.jpg',
-    '/Foie Gras on Agege Toast.jpg',
-    '/Artisanal Pastries.jpg'
-  ];
-
-  const allImages = [...instagramPreviews, ...GALLERY_IMAGES];
-
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (selectedIndex === null) return;
       if (e.key === 'Escape') setSelectedIndex(null);
-      if (e.key === 'ArrowRight') setSelectedIndex((selectedIndex + 1) % allImages.length);
-      if (e.key === 'ArrowLeft') setSelectedIndex((selectedIndex - 1 + allImages.length) % allImages.length);
+      if (e.key === 'ArrowRight') setSelectedIndex((selectedIndex + 1) % GALLERY_IMAGES.length);
+      if (e.key === 'ArrowLeft') setSelectedIndex((selectedIndex - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, allImages.length]);
+  }, [selectedIndex]);
 
   return (
     <motion.div 
@@ -428,7 +701,7 @@ const GalleryTab = () => {
       animate={{ opacity: 1 }}
       className="space-y-12"
     >
-      {/* Lightbox / Zoom Modal */}
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {selectedIndex !== null && (
           <motion.div
@@ -442,123 +715,64 @@ const GalleryTab = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="relative max-w-5xl w-full max-h-[85vh] flex items-center justify-center"
+              className="relative max-w-4xl w-full max-h-[80vh] flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
               <img 
-                src={allImages[selectedIndex]} 
-                alt="Enlarged view" 
-                className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl transition-all duration-300"
+                src={GALLERY_IMAGES[selectedIndex].src} 
+                alt={GALLERY_IMAGES[selectedIndex].title} 
+                className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"
               />
               
-              {/* Controls */}
               <button 
                 onClick={(e) => { e.stopPropagation(); setSelectedIndex(null); }}
-                className="absolute -top-16 right-0 text-white/60 hover:text-terracotta transition-colors flex items-center gap-2 font-bold uppercase tracking-widest text-[10px]"
+                className="absolute -top-16 right-0 text-white/70 hover:text-accent-orange transition-colors flex items-center gap-2 font-bold uppercase tracking-widest text-xs"
               >
                 Close <span className="p-2 bg-white/10 rounded-full">✕</span>
               </button>
 
               <div className="absolute inset-y-0 -left-4 -right-4 flex items-center justify-between pointer-events-none">
                 <button 
-                  onClick={(e) => { e.stopPropagation(); setSelectedIndex((selectedIndex - 1 + allImages.length) % allImages.length); }}
-                  className="pointer-events-auto p-4 bg-white/5 hover:bg-white/10 text-white rounded-full backdrop-blur-md transition-all group"
+                  onClick={(e) => { e.stopPropagation(); setSelectedIndex((selectedIndex - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length); }}
+                  className="pointer-events-auto p-4 bg-white/5 hover:bg-white/10 text-white rounded-full backdrop-blur-md transition-all cursor-pointer"
                   aria-label="Previous"
                 >
-                  <ChevronRight size={32} className="rotate-180 group-hover:text-gold" />
+                  <ChevronRight size={24} className="rotate-180" />
                 </button>
                 <button 
-                  onClick={(e) => { e.stopPropagation(); setSelectedIndex((selectedIndex + 1) % allImages.length); }}
-                  className="pointer-events-auto p-4 bg-white/5 hover:bg-white/10 text-white rounded-full backdrop-blur-md transition-all group"
+                  onClick={(e) => { e.stopPropagation(); setSelectedIndex((selectedIndex + 1) % GALLERY_IMAGES.length); }}
+                  className="pointer-events-auto p-4 bg-white/5 hover:bg-white/10 text-white rounded-full backdrop-blur-md transition-all cursor-pointer"
                   aria-label="Next"
                 >
-                  <ChevronRight size={32} className="group-hover:text-gold" />
+                  <ChevronRight size={24} />
                 </button>
               </div>
 
-              <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 text-white/40 text-[10px] uppercase tracking-[0.3em] font-bold">
-                {selectedIndex + 1} / {allImages.length}
+              <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 text-center text-white space-y-1">
+                <h4 className="font-heading text-lg font-bold">{GALLERY_IMAGES[selectedIndex].title}</h4>
+                <p className="text-[10px] uppercase tracking-widest text-white/50">{selectedIndex + 1} / {GALLERY_IMAGES.length}</p>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <div className="bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-olive/10">
-        <div className="flex flex-col sm:flex-row items-center justify-between mb-10 gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 p-0.5">
-              <div className="w-full h-full rounded-full bg-white p-0.5">
-                <div className="w-full h-full rounded-full bg-olive/10 flex items-center justify-center">
-                  <ChefHat className="text-olive" />
-                </div>
-              </div>
+      {/* Main Grid */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {GALLERY_IMAGES.map((img, i) => (
+          <motion.div 
+            key={i}
+            whileHover={{ scale: 1.02 }}
+            className="aspect-square rounded-3xl overflow-hidden shadow-md border-4 border-white cursor-zoom-in relative group bg-white"
+            onClick={() => setSelectedIndex(i)}
+          >
+            <img src={img.src} alt={img.title} className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-center p-4">
+              <span className="font-heading font-bold text-lg mb-1">{img.title}</span>
+              <span className="text-[10px] uppercase tracking-wider text-accent-orange font-bold">Zoom Photo</span>
             </div>
-            <div className="text-center sm:text-left">
-              <h3 className="font-bold text-lg text-olive">@lepetitoiseaugh</h3>
-              <p className="text-olive/60 text-xs">Accra, Ghana</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-8">
-            <div className="text-center">
-              <div className="font-bold text-xl text-olive">18.4K+</div>
-              <p className="text-[10px] uppercase font-bold opacity-40">Followers</p>
-            </div>
-            <a href="https://www.instagram.com/lepetitoiseaugh" target="_blank" rel="noreferrer" className="btn-primary">
-              Follow
-            </a>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-3 md:gap-4">
-          {instagramPreviews.map((src, i) => (
-            <div 
-              key={i} 
-              className="aspect-square relative group cursor-zoom-in overflow-hidden rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.05)] border border-olive/5"
-              onClick={() => setSelectedIndex(i)}
-            >
-              <img 
-                src={src} 
-                alt="Instagram preview"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[10px] uppercase font-bold tracking-widest">
-                <Instagram className="mb-2" size={24} />
-                <span>View</span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="text-center mt-8 text-xs italic opacity-40">Tag us #LePetitOiseauAccra</p>
-      </div>
-
-      <div className="space-y-8">
-        <div className="flex items-center gap-4">
-          <div className="h-[1px] bg-olive/10 flex-grow"></div>
-          <h2 className="text-2xl md:text-3xl font-heading text-olive/80">The Gallery</h2>
-          <div className="h-[1px] bg-olive/10 flex-grow"></div>
-        </div>
-        
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
-          {GALLERY_IMAGES.map((src, i) => (
-            <motion.div 
-              key={i}
-              whileHover={{ 
-                scale: 1.02,
-                boxShadow: "0 25px 50px -12px rgba(90, 107, 74, 0.15)"
-              }}
-              className="aspect-square rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(90, 107, 74, 0.08)] border border-white/60 cursor-zoom-in relative group bg-white"
-              onClick={() => setSelectedIndex(i + instagramPreviews.length)}
-            >
-              <img src={src} alt="Gallery item" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                <div className="bg-white/90 px-5 py-2.5 rounded-full text-[10px] font-bold text-olive shadow-xl uppercase tracking-[0.2em] translate-y-4 group-hover:translate-y-0 transition-transform">
-                  Expand Photo
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+          </motion.div>
+        ))}
       </div>
     </motion.div>
   );
@@ -567,65 +781,101 @@ const GalleryTab = () => {
 // --- Main App ---
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 140; // Banner + Header heights combined
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elRect = el.getBoundingClientRect().top;
+      const elPosition = elRect - bodyRect;
+      const offsetPosition = elPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+      setIsMenuOpen(false);
+    }
+  };
+
   useEffect(() => {
-    const handleScroll = () => setShowBackToTop(window.scrollY > 400);
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 400);
+
+      const sections = ['home', 'menu', 'reviews', 'info', 'gallery'];
+      const scrollPosition = window.scrollY + 200; // threshold offset
+
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  const renderContent = () => {
-    switch (activeTab) {
-      case 0: return <HomeTab />;
-      case 1: return <MenuTab />;
-      case 2: return <ReviewsTab />;
-      case 3: return <InfoTab />;
-      case 4: return <GalleryTab />;
-      default: return <HomeTab />;
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-cream selection:bg-terracotta selection:text-cream">
-      {/* Top Banner - Subtle refined line */}
-      <div className="bg-olive/10 text-olive text-center py-2 text-[10px] uppercase tracking-[0.2em] font-bold border-b border-olive/5">
-        New Seasonal Fusion Menu Available Now
+    <div className="min-h-screen bg-cream bg-grid-lines text-text-dark font-sans selection:bg-accent-orange selection:text-white">
+      {/* Top Banner */}
+      <div className="bg-primary-green text-white text-center py-2 text-[10px] uppercase tracking-[0.2em] font-bold border-b border-primary-green/10 flex items-center justify-center gap-2 sticky top-0 z-50">
+        <span className="h-2 w-2 rounded-full bg-green-500 animate-ping"></span>
+        Healthy, Affordable & Personalized Meals 24/7 in Osu
       </div>
 
-      {/* Main Content Area */}
+      {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-8 md:pt-12 pb-24 min-h-screen flex flex-col">
         
-        {/* Artistic Header */}
-        <header className="flex justify-between items-center md:items-end mb-12 md:mb-16 border-b border-olive/10 pb-6 md:pb-8 gap-6 md:gap-8">
-          <div className="logo font-heading text-3xl md:text-5xl font-bold text-olive tracking-tighter">
-            Le Petit Oiseau
+        {/* Header */}
+        <header className="flex justify-between items-center md:items-end mb-12 md:mb-16 border-b border-primary-green/10 pb-6 md:pb-8 gap-6 md:gap-8 sticky top-[32px] bg-cream/90 backdrop-blur-md z-40 py-4 -mx-4 px-4">
+          <div 
+            onClick={() => scrollToSection('home')} 
+            className="logo flex items-center gap-3 cursor-pointer select-none"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-white border border-primary-green/10 shadow-sm flex items-center justify-center overflow-hidden">
+              <img src="/chopshop_logo.png" alt="ChopShop Logo" className="w-10 h-10 object-contain" />
+            </div>
+            <div>
+              <span className="font-heading text-2xl md:text-3xl font-black text-primary-green tracking-tight">
+                ChopShop<span className="text-accent-orange"> Osu</span>
+              </span>
+              <span className="block text-[8px] uppercase tracking-[0.3em] font-bold text-slate-400">Ghana</span>
+            </div>
           </div>
           
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-10">
-            {TABS.map((tab, idx) => (
+          <nav className="hidden md:flex items-center gap-8">
+            {TABS.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(idx)}
-                className={`tab-item ${activeTab === idx ? 'active' : ''}`}
+                onClick={() => scrollToSection(tab.id)}
+                className={`tab-item ${activeSection === tab.id ? 'active' : ''} cursor-pointer`}
               >
                 {tab.label}
               </button>
             ))}
           </nav>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile Navigation Button */}
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-3 text-olive hover:text-terracotta transition-colors z-[70] relative"
-            aria-label="Menu"
+            className="md:hidden p-2 rounded-xl border border-primary-green/10 text-primary-green hover:text-accent-orange transition-colors z-[70] relative cursor-pointer"
+            aria-label="Toggle navigation"
           >
-            {isMenuOpen ? <ChefHat size={32} /> : <MenuIcon size={32} />}
+            <MenuIcon size={24} />
           </button>
         </header>
 
@@ -637,7 +887,7 @@ export default function App() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-olive/20 backdrop-blur-sm z-[55] md:hidden"
+                className="fixed inset-0 bg-primary-green/20 backdrop-blur-sm z-[55] md:hidden"
                 onClick={() => setIsMenuOpen(false)}
               />
               <motion.div
@@ -645,37 +895,41 @@ export default function App() {
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-cream z-[60] md:hidden shadow-2xl p-12 flex flex-col justify-center gap-12"
+                className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-cream z-[60] md:hidden shadow-2xl p-8 flex flex-col justify-between"
               >
-                <div className="space-y-8">
+                <div className="space-y-8 pt-16">
                   {TABS.map((tab, idx) => (
                     <motion.button
                       key={tab.id}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.1 + 0.2 }}
+                      transition={{ delay: idx * 0.05 }}
                       onClick={() => {
-                        setActiveTab(idx);
-                        setIsMenuOpen(false);
+                        scrollToSection(tab.id);
                       }}
-                      className={`block font-heading text-3xl font-bold text-left transition-colors ${
-                        activeTab === idx ? 'text-terracotta' : 'text-olive/60'
+                      className={`flex items-center gap-3 font-heading text-2xl font-bold text-left transition-colors cursor-pointer ${
+                        activeSection === tab.id ? 'text-accent-orange' : 'text-primary-green/60'
                       }`}
                     >
+                      <tab.icon size={20} className={activeSection === tab.id ? 'text-accent-orange' : 'text-primary-green/40'} />
                       {tab.label}
                     </motion.button>
                   ))}
                 </div>
-                <div className="pt-12 border-t border-olive/10">
-                  <p className="text-xs uppercase tracking-widest font-bold text-olive/40 mb-6 font-sans">Contact Us</p>
-                  <div className="space-y-4">
-                    <a href="tel:+233599420024" className="flex items-center gap-4 text-olive text-lg">
-                      <Phone size={20} className="text-terracotta" />
-                      <span>+233 59 942 0024</span>
+                
+                <div className="pt-8 border-t border-primary-green/10 space-y-6">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-widest font-extrabold text-primary-green/40 mb-3">Order Now</p>
+                    <a href="tel:+233560802184" className="flex items-center gap-3 text-primary-green font-bold text-base hover:underline">
+                      <Phone size={18} className="text-accent-orange" />
+                      <span>+233 56 080 2184</span>
                     </a>
-                    <a href="https://www.instagram.com/lepetitoiseaugh" className="flex items-center gap-4 text-olive text-lg">
-                      <Instagram size={20} className="text-terracotta" />
-                      <span>@lepetitoiseaugh</span>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-widest font-extrabold text-primary-green/40 mb-3">Our Socials</p>
+                    <a href="https://facebook.com/chopshopgh" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-primary-green font-bold text-base hover:underline">
+                      <Facebook size={18} className="text-accent-orange" />
+                      <span>@chopshopgh</span>
                     </a>
                   </div>
                 </div>
@@ -684,54 +938,87 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Dynamic Content Container */}
-        <main className="flex-grow flex flex-col">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-              className="flex flex-col flex-grow"
-            >
-              {renderContent()}
-            </motion.div>
-          </AnimatePresence>
+        {/* Continuous Sections Stack */}
+        <main className="flex-grow flex flex-col space-y-24 md:space-y-36">
+          <section id="home" className="scroll-mt-36">
+            <HomeTab scrollToMenu={() => scrollToSection('menu')} />
+          </section>
+
+          <section id="menu" className="scroll-mt-36 space-y-8">
+            <div className="flex items-center gap-4 border-b border-primary-green/10 pb-6">
+              <h2 className="text-4xl font-heading font-black text-primary-green">Customize Menu</h2>
+              <div className="flex-grow h-[1px] bg-primary-green/5"></div>
+              <span className="text-accent-orange font-bold italic text-sm tracking-wider uppercase">ChopShop Ghana</span>
+            </div>
+            <MenuTab />
+          </section>
+
+          <section id="reviews" className="scroll-mt-36 space-y-8">
+            <div className="flex items-center gap-4 border-b border-primary-green/10 pb-6">
+              <h2 className="text-4xl font-heading font-black text-primary-green">Guest Reviews</h2>
+              <div className="flex-grow h-[1px] bg-primary-green/5"></div>
+              <span className="text-accent-orange font-bold italic text-sm tracking-wider uppercase">ChopShop Ghana</span>
+            </div>
+            <ReviewsTab />
+          </section>
+
+          <section id="info" className="scroll-mt-36 space-y-8">
+            <div className="flex items-center gap-4 border-b border-primary-green/10 pb-6">
+              <h2 className="text-4xl font-heading font-black text-primary-green">Hours & Location</h2>
+              <div className="flex-grow h-[1px] bg-primary-green/5"></div>
+              <span className="text-accent-orange font-bold italic text-sm tracking-wider uppercase">ChopShop Ghana</span>
+            </div>
+            <InfoTab />
+          </section>
+
+          <section id="gallery" className="scroll-mt-36 space-y-8">
+            <div className="flex items-center gap-4 border-b border-primary-green/10 pb-6">
+              <h2 className="text-4xl font-heading font-black text-primary-green">Media Gallery</h2>
+              <div className="flex-grow h-[1px] bg-primary-green/5"></div>
+              <span className="text-accent-orange font-bold italic text-sm tracking-wider uppercase">ChopShop Ghana</span>
+            </div>
+            <GalleryTab />
+          </section>
         </main>
       </div>
 
       {/* Footer */}
-      <footer className="py-20 border-t border-olive/10 bg-white/40">
+      <footer className="py-16 border-t border-primary-green/10 bg-white/40">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-12">
             <div className="md:col-span-2 space-y-4">
-                <h2 className="text-3xl font-heading text-terracotta">Le Petit Oiseau</h2>
-                <p className="opacity-70 max-w-xs leading-relaxed">An Afro‑French culinary bridge in the heart of Accra, where tradition meets elegance.</p>
-                <div className="flex gap-4 pt-4">
-                    <a href="https://www.instagram.com/lepetitoiseaugh" target="_blank" rel="noreferrer" className="p-3 bg-olive text-cream rounded-full hover:bg-terracotta transition-colors"><Instagram size={20} /></a>
-                    <a href="tel:+233599420024" className="p-3 bg-olive text-cream rounded-full hover:bg-terracotta transition-colors"><Phone size={20} /></a>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-primary-green/5 shadow-inner flex items-center justify-center overflow-hidden">
+                    <img src="/chopshop_logo.png" alt="ChopShop Logo" className="w-8 h-8 object-contain" />
+                  </div>
+                  <h2 className="text-2xl font-heading font-black text-primary-green">ChopShop Osu</h2>
+                </div>
+                <p className="text-slate-500 text-sm max-w-sm leading-relaxed">Providing fresh, healthy, affordable, and personalized meals in Osu, Accra. Eat in, take out, or order delivery 24/7.</p>
+                <div className="flex gap-3 pt-2">
+                    <a href="https://facebook.com/chopshopgh" target="_blank" rel="noreferrer" className="p-2.5 bg-primary-green text-white rounded-xl hover:bg-accent-orange transition-colors"><Facebook size={18} /></a>
+                    <a href="tel:+233560802184" className="p-2.5 bg-primary-green text-white rounded-xl hover:bg-accent-orange transition-colors"><Phone size={18} /></a>
                 </div>
             </div>
             <div className="space-y-4">
-                <h4 className="font-bold text-olive text-lg uppercase tracking-wider">Quick Links</h4>
-                <ul className="space-y-3 text-sm font-medium opacity-80">
-                    <li><button onClick={() => { setActiveTab(1); window.scrollTo({top: 250, behavior: 'smooth'}); }} className="hover:text-terracotta transition-colors">View Menu</button></li>
-                    <li><button onClick={() => { setActiveTab(2); window.scrollTo({top: 250, behavior: 'smooth'}); }} className="hover:text-terracotta transition-colors">Customer Reviews</button></li>
-                    <li><button onClick={() => { setActiveTab(3); window.scrollTo({top: 250, behavior: 'smooth'}); }} className="hover:text-terracotta transition-colors">Restaurant Info</button></li>
-                    <li><button onClick={() => { setActiveTab(4); window.scrollTo({top: 250, behavior: 'smooth'}); }} className="hover:text-terracotta transition-colors">Our Gallery</button></li>
+                <h4 className="font-heading font-bold text-primary-green text-base uppercase tracking-wider">Quick Navigation</h4>
+                <ul className="space-y-2.5 text-sm font-semibold text-slate-600">
+                    <li><button onClick={() => scrollToSection('menu')} className="hover:text-accent-orange transition-colors cursor-pointer text-left">Customize Menu</button></li>
+                    <li><button onClick={() => scrollToSection('reviews')} className="hover:text-accent-orange transition-colors cursor-pointer text-left">Guest Reviews</button></li>
+                    <li><button onClick={() => scrollToSection('info')} className="hover:text-accent-orange transition-colors cursor-pointer text-left">Hours & Support</button></li>
+                    <li><button onClick={() => scrollToSection('gallery')} className="hover:text-accent-orange transition-colors cursor-pointer text-left">Media Gallery</button></li>
                 </ul>
             </div>
             <div className="space-y-4">
-                <h4 className="font-bold text-olive text-lg uppercase tracking-wider">Visit Us</h4>
-                <address className="not-italic text-sm leading-relaxed opacity-80">
-                    Ring Rd E, Accra, Ghana<br />
-                    Daily: 12 PM - 11 PM<br />
-                    +233 59 942 0024
+                <h4 className="font-heading font-bold text-primary-green text-base uppercase tracking-wider">Address & Contact</h4>
+                <address className="not-italic text-sm leading-relaxed text-slate-600 space-y-1">
+                    <p className="font-bold">Oxford St, Accra, Ghana</p>
+                    <p>Open 24 Hours Daily</p>
+                    <a href="tel:+233560802184" className="block text-accent-orange font-bold hover:underline">+233 56 080 2184</a>
+                    <a href="https://chopshopgh.com" target="_blank" rel="noreferrer" className="block text-slate-500 font-bold hover:underline">chopshopgh.com</a>
                 </address>
             </div>
         </div>
-        <div className="text-center mt-16 pt-8 border-t border-olive/5 text-xs opacity-40">
-            © 2026 Le Petit Oiseau Accra. Crafted with care.
+        <div className="text-center mt-12 pt-8 border-t border-primary-green/5 text-xs text-slate-400 font-medium">
+            © 2026 ChopShop Ghana (ChopShop Osu). All rights reserved.
         </div>
       </footer>
 
@@ -743,10 +1030,10 @@ export default function App() {
             animate={{ opacity: 1, bottom: 20 }}
             exit={{ opacity: 0, bottom: -20 }}
             onClick={scrollToTop}
-            className="fixed right-6 p-4 bg-terracotta text-cream rounded-full shadow-2xl hover:bg-olive transition-colors z-50 focus:outline-none focus:ring-2 focus:ring-gold"
+            className="fixed right-6 p-4 bg-accent-orange text-white rounded-full shadow-2xl hover:bg-primary-green transition-all z-50 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent-orange"
             aria-label="Back to top"
           >
-            <ArrowUp size={24} />
+            <ArrowUp size={20} />
           </motion.button>
         )}
       </AnimatePresence>
